@@ -1221,7 +1221,7 @@ function tutMaybe(){let done=false;try{done=localStorage.getItem('mtg-tut3')==='
 
 /* ---------- password gate ---------- */
 {const PH='c42c1cd2f35cbf287e0fdf245f7b09ebfb851c8bec1f748258d226dce81af8bc';
- let ok=false;try{ok=localStorage.getItem('mtg-pass')===PH}catch(e){}
+ let ok=true; /* password disattivata */
  if(!ok){$('#lock').hidden=false;setTimeout(()=>$('#pw').focus(),50);}else tutMaybe();
  $('#pwt').addEventListener('click',()=>{const i=$('#pw'),show=i.type==='password';i.type=show?'text':'password';$('#pwt').setAttribute('aria-pressed',String(show));$('#pwt').setAttribute('aria-label',show?'Nascondi password':'Mostra password');i.focus();});
  $('#lf').addEventListener('submit',async e=>{e.preventDefault();const v=$('#pw').value.trim().toLowerCase();
