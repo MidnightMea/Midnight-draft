@@ -1,4 +1,4 @@
-const V='md-202612062322',IMG='md-img',DATA='md-data',MAXIMG=500;
+const V='md-202612071446',IMG='md-img',DATA='md-data',MAXIMG=500;
 const SHELL=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('md-')&&k!==V&&k!==IMG&&k!==DATA).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
