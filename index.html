@@ -9,8 +9,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Midnight Draft">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=15">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=15">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=16">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=16">
 <title>Midnight Draft</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -47,7 +47,8 @@ label{display:block;font-weight:600;font-size:14px;margin:0 0 6px}
 .tabs a{display:flex;align-items:center;gap:6px;min-height:36px;padding:0 14px;border-radius:9px;text-decoration:none;font-weight:600;font-size:15px}
 .tabs a[aria-current=page]{background:var(--ink);color:var(--bg)}
 .pill{font-size:12px;font-weight:700;background:var(--y);color:#2a2000;border-radius:20px;padding:0 7px;line-height:18px}
-.tutlnk{color:var(--ink);text-underline-offset:3px;white-space:nowrap}.cost{margin:12px 0 0;padding-top:12px;border-top:1px solid var(--line)}.mbox{padding:18px 20px}.dzone{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:flex-start}.dlb{background:none!important;border:1px solid rgba(239,83,80,.45)!important;color:#f28b87!important}.dlb:hover{background:rgba(239,83,80,.1)!important}.draft .dq{margin:6px 0 0;color:#c9b8ff;font-weight:600}
+.tutlnk{color:var(--ink);text-underline-offset:3px;white-space:nowrap}.cost{margin:12px 0 0;padding-top:12px;border-top:1px solid var(--line)}.mbox{padding:18px 20px}.dzone{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:flex-start}.dlb{background:none!important;border:1px solid rgba(239,83,80,.45)!important;color:#f28b87!important}.dlb:hover{background:rgba(239,83,80,.1)!important}.draft .dnx .dnl{margin:0 0 2px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#c9b8ff}.draft .dnx h3{font-family:inherit;font-variant:normal;font-size:20px;line-height:1.25;margin:0;text-wrap:balance}
+.draft .dq{margin:6px 0 0;color:#c9b8ff;font-weight:600}
 .intro{padding:8px 0 18px;max-width:70ch}.intro h1{font-size:clamp(28px,5vw,46px);line-height:1.05;margin:6px 0 10px}.intro ol{padding-left:20px;color:var(--mut);margin:12px 0 0}.intro li{margin:4px 0}
 .lock{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;background:radial-gradient(900px 600px at 70% 0,#3b2342 0,transparent 60%),var(--bg)}
 .lock form{width:min(420px,100%);background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:26px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
@@ -741,7 +742,7 @@ function frame(c){
     <span class="mx ${cls}" style="display:block">${rules(c.text)}</span>
     ${c.pt?`<span class="mp">${esc(c.pt)}</span>`:''}<span class="mb">Anteprima</span></span></span>`;
 }
-function pic(c){const u=c.img||'';if(/^https:\/\/cards\.scryfall\.io\//.test(u))return `<span class="ci"><img src="${esc(u)}" alt="${esc(c.name)}" loading="lazy"></span>`;return frame(c);}
+function pic(c){const u=c.img||'';if(/^https:\/\/cards\.scryfall\.io\//.test(u))return `<span class="ci"><img src="${esc(u)}" alt="${esc(c.name)}" loading="lazy"></span>`;if(c.name&&!/^(Plains|Island|Swamp|Mountain|Forest|Wastes)$/.test(c.name))return `<span class="ci"><img src="https://api.scryfall.com/cards/named?exact=${encodeURIComponent(String(c.name).split(' // ')[0])}&format=image&version=normal" alt="${esc(c.name)}" loading="lazy"></span>`;return frame(c);}
 
 const bgIO='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const el=e.target;if(el.dataset.bg){el.style.backgroundImage=`url('${el.dataset.bg}')`;el.removeAttribute('data-bg');}bgIO.unobserve(el);}}),{rootMargin:'600px'}):null;
 function lazy(root){root.querySelectorAll('[data-bg]').forEach(el=>{if(bgIO)bgIO.observe(el);else{el.style.backgroundImage=`url('${el.dataset.bg}')`;el.removeAttribute('data-bg');}});}
@@ -1220,7 +1221,7 @@ function renderChanges(o){
   const VL={g:'Pilastro',y:'Onesto',r:'Zavorra',u:'—'};
   const row=(c,isP)=>{const v=(STATE.cards.find(x=>x.chg===c.id)||{}).v||'u';return `<div class="chg ${isP?'pend':'done'}" style="--c:${COL[v]}">
     <span class="pair"><span class="out">${pic(outCard(c))}</span><span class="ar">→</span>${pic(c.card)}</span>
-    <div><h4>${esc(c.card.name)} <span class="mut" style="font-weight:400">al posto di</span> ${esc(c.out)}</h4>
+    <div><h4 style="text-wrap:balance">${esc(c.card.name)} <span class="mut" style="font-weight:400">al posto di</span> ${esc(c.out)}</h4>
  <p class="mut"><span class="vchip"><i class="dot" style="background:${COL[v]};margin:0"></i>${VL[v]}</span>${isP?'In prova':'Salvata nel mazzo'} · ${esc(when(isP?c.ts:c.approvedTs||c.ts))}${c.broken?' · <span class="err">non applicabile: la carta tolta non è più nel mazzo</span>':''}</p>
       ${c.card.why||c.card.note?`<p>${esc(c.card.why||c.card.note)}</p>`:''}</div>
     ${isP?`<div class="acts"><button class="ok" data-ap="${esc(c.id)}">Approva</button><button class="no" data-cx="${esc(c.id)}">Annulla</button></div>`:c.broken?'<span></span>':`<div class="icacts">${STATE.cards.some(x=>x.chg===c.id)?`<button class="icb" data-redraft="${esc(c.card.name)}" aria-label="Rifai il draft per ${esc(c.card.name)}" title="Rifai il draft">${IC_DRAFT}</button>`:''}<button class="icb" data-revert="${esc(c.id)}" aria-label="Rimetti ${esc(c.out)}" title="Rimetti ${esc(c.out)}">${IC_UNDO}</button></div>`}
@@ -1412,7 +1413,7 @@ function cpN(n){return n===1?'1 copia':n+' copie';}function cpTxt(f,t){return t=
 /* ---------- draft ---------- */
 function draftHTML(){
   if(!draft)return '';
-  if(draft.done&&draft.single)return `<div class="draft" id="draft"><div class="dh"><span>${pic(STATE.cards.find(x=>x.name===draft.next)||{name:draft.next})}</span><div><p class="sm mut" style="margin:0 0 4px"><b style="color:var(--ink)">${esc(draft.last)}</b> è nel mazzo, in prova.</p><h3>Prossima zavorra: ${esc(draft.next)}</h3></div></div><div class="dacts"><button class="pri" data-nextz>${IC_DRAFT}<span>Draft!</span></button><button class="ghost" data-close>Torna al mazzo</button></div></div>`;
+  if(draft.done&&draft.single)return `<div class="draft" id="draft"><div class="dh dnx"><span>${pic(STATE.cards.find(x=>x.name===draft.next)||{name:draft.next})}</span><div><p class="sm mut" style="margin:0 0 10px"><b style="color:var(--ink)">${esc(draft.last)}</b> è nel mazzo, in prova.</p><p class="dnl">Prossima zavorra</p><h3>${esc(draft.next)}</h3></div></div><div class="dacts"><button class="pri" data-nextz>${IC_DRAFT}<span>Draft!</span></button><button class="ghost" data-close>Torna al mazzo</button></div></div>`;
   if(draft.done)return `<div class="draft" id="draft"><h3>Draft finito</h3><p>${draft.picks} sostituzioni in prova: approvale o annullale in <a href="#modifiche">Modifiche</a>.</p><div class="dacts"><button class="sec" data-close>Fatto</button></div></div>`;
   const old=draft.queue[draft.i],c=STATE.cards.find(x=>x.name===old)||{name:old},multi=draft.queue.length>1;
   const mid=draft.loading?`<div class="drawing" role="status"><div class="backs"><i></i><i></i><i></i></div><p>${esc(String(draft.wait||'Pesco 3 carte').replace(/[.…\s]+$/,''))}<span class="dots"><b>.</b><b>.</b><b>.</b></span></p></div>`:draft.err?`<p class="err" style="margin:18px 0">${esc(draft.err)}</p>`:
@@ -1536,7 +1537,7 @@ function nextDraft(){draft.i++;draft.seen=[];draft.opts=null;
   if(draft.i>=draft.queue.length){if(draft.queue.length>1){draft={done:true,picks:draft.picks};render();goDraft();}else{draft=null;render();}}else loadOpts();}
 function pick(j){
   const o=draft.opts[j],old=draft.queue[draft.i];if(!o||!STATE.cards.some(x=>x.name===old))return;
-  const card={name:o.name,cost:o.cost,type:o.type,text:o.text,pt:o.pt,gc:o.gc,eur:o.eur,role:o.role,tags:o.tags||[],fit:o.fit,eff:o.eff,partners:o.partners||[],note:o.why,why:o.why,swap:''};
+  const {angle,_imp,_rank,...rest}=o,card={...rest,tags:o.tags||[],partners:o.partners||[],note:o.why,why:o.why,swap:''};
   const id='c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
   (DECK.changes=DECK.changes||[]).push({id,ts:Date.now(),status:'pending',out:old,card});
   draft.picks++;rebuild();save();renderTop();
